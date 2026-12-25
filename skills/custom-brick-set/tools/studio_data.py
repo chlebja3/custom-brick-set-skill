@@ -10,7 +10,6 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -252,12 +251,18 @@ def _manifest_lock(project_dir: Path):
 
 
 def ping(port: int) -> str | None:
-    """The project folder a studio server on `port` serves, or None when none answers there."""
+    """The project folder a studio server on `port` serves, or None when none answers there. Asks the port directly:
+    urllib would send the request through a proxy set in the environment (http_proxy) or in the macOS network
+    settings, and a proxy never reaches this computer's 127.0.0.1, so a running server would look dead."""
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
     try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/ping", timeout=2) as response:
-            answer = json.load(response)
+        conn.request("GET", "/api/ping")
+        response = conn.getresponse()
+        answer = json.loads(response.read()) if response.status == 200 else None
     except (OSError, ValueError, http.client.HTTPException):
         return None
+    finally:
+        conn.close()
     return answer.get("project") if isinstance(answer, dict) else None
 
 

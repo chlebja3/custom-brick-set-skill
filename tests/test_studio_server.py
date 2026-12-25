@@ -232,6 +232,40 @@ def test_ping_ignores_non_object_json(monkeypatch):
         srv.server_close()
 
 
+@pytest.fixture
+def behind_proxy(monkeypatch) -> None:
+    """An HTTP proxy that cannot reach this computer's 127.0.0.1 (as a proxy in the environment or in the macOS
+    network settings never can); listed before `detached`, so the processes that one starts inherit it."""
+    for name in ("http_proxy", "HTTP_PROXY"):
+        monkeypatch.setenv(name, "http://127.0.0.1:9")
+    for name in ("no_proxy", "NO_PROXY"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_ping_never_goes_through_a_proxy(behind_proxy, server, project):
+    assert studio._ping(server) == str(project.resolve())
+
+
+def test_start_works_behind_a_proxy(behind_proxy, project, detached):
+    result = detached(project)
+    assert result.returncode == 0, result.stderr
+    assert studio_data.studio_running(project)
+
+
+def test_failed_start_quotes_the_server_log(project, tmp_path):
+    """A server that crashes at once (a copy of studio.py whose serve raises): the error says why, not only where the
+    log is, so a failure on a computer (or CI runner) nobody can look at is still readable."""
+    fake = tmp_path / "studio_copy.py"
+    fake.write_text((TOOLS / "studio.py").read_text(encoding="utf-8").replace(
+        "def cmd_serve(project: Path, port: int) -> int:\n",
+        "def cmd_serve(project: Path, port: int) -> int:\n    raise RuntimeError('serve broke here')\n"))
+    env = {**os.environ, "PYTHONPATH": str(TOOLS)}
+    done = subprocess.run([sys.executable, str(fake), str(project), "start"], capture_output=True, text=True,
+                          timeout=30, env=env)
+    assert done.returncode == 1
+    assert "did not start" in done.stderr and "RuntimeError: serve broke here" in done.stderr
+
+
 def test_stop_and_status(project, detached):
     port = port_of(detached(project).stdout)
     assert "running" in run_cli(project, "status").stdout

@@ -183,8 +183,8 @@ The page never asks for anything. The user's requests come only through chat; th
 
 ## Troubleshooting
 - **"No free port between 8765 and 8795"** or **"did not start"**: other programs hold the ports, or the server
-  failed; read `PROJECT/studio/server.log`. A port is often free again a minute after a stop. `status` tells whether
-  an old server of this project still runs; `stop` then `start` replaces it.
+  failed; the message ends with the last lines of `PROJECT/studio/server.log`. A port is often free again a minute
+  after a stop. `status` tells whether an old server of this project still runs; `stop` then `start` replaces it.
 - **The page says "The studio has stopped. Ask Claude to start it again."**: the server is gone (computer restarted,
   stopped). Run `start` and ask the user to reload the tab; the address stays the same unless `start` says it
   changed.

@@ -68,6 +68,7 @@ LAST_PORT = 8795
 ALLOWED = studio_data.SERVED
 PAGE_DIR = Path(os.environ.get("STUDIO_PAGE_DIR") or Path(__file__).resolve().parent.parent / "studio")
 STARTUP_SECONDS = 10
+LOG_LINES = 10          # lines of server.log quoted when the server does not start
 PACKER = Path(__file__).resolve().parent / "studio_pack.py"
 BUILD_CHECK = Path(__file__).resolve().parent / "build_check.py"
 BUILD_CHECK_SECONDS = 300
@@ -457,7 +458,10 @@ def _start_server(project: Path) -> int:
     while _ping(port) != str(project.resolve()):
         if child.poll() is not None or time.monotonic() > deadline:
             child.kill()
-            sys.exit(f"The studio server did not start; see {studio_dir / 'server.log'}.")
+            child.wait()
+            log_tail = (studio_dir / "server.log").read_text(encoding="utf-8", errors="replace").strip().splitlines()
+            why = "\n".join(log_tail[-LOG_LINES:]) or "(the log is empty)"
+            sys.exit(f"The studio server did not start; see {studio_dir / 'server.log'}:\n{why}")
         time.sleep(0.1)
     studio_data.write_json_atomic(_record_path(project), {
         "pid": child.pid, "port": port, "started": datetime.now(timezone.utc).isoformat(timespec="seconds")})
