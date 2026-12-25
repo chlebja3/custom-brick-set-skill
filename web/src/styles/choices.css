@@ -1,0 +1,218 @@
+/* Choices tab: Claude's questions with their options side by side, the user's pick and comment, the history. */
+
+.choices {
+  grid-row: 1 / -1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-4);
+}
+.choices > * { flex: none; }
+.choices-hint { margin-left: 0; }
+
+.choices-none {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  color: var(--c-ink-2);
+}
+.choices-none .icon { color: var(--c-ok); }
+
+.choice {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+}
+.choice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+}
+.choice-question {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+}
+.choice-meta { font-size: var(--fs-sm); color: var(--c-ink-3); }
+.choice-head .badge, .choice-past .badge { align-self: center; max-width: min(60ch, 100%); }
+.badge-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.choice-head .badge .icon, .choice-past .badge .icon { width: 14px; height: 14px; }
+
+.choice-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-4);
+}
+.choice-option {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.choice-option:hover { border-color: var(--c-line-strong); }
+.choice-option.chosen {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-accent);
+  background: var(--c-accent-soft);
+}
+
+.choice-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  background: radial-gradient(120% 80% at 50% 38%, var(--c-stage-hi) 0%, #efede8 55%, var(--c-stage-lo) 100%);
+  cursor: zoom-in;
+}
+/* The whole picture, never cropped: a tall or a long part shows entire inside the 4:3 tile. */
+.choice-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.choice-media:hover { border-color: var(--c-accent); }
+.choice-model {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  color: var(--c-accent);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+.choice-model .icon { width: 40px; height: 40px; }
+.choice-count {
+  position: absolute;
+  right: var(--sp-2);
+  bottom: var(--sp-2);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: var(--fs-xs);
+  color: var(--c-ink-2);
+}
+.choice-letter-art {
+  cursor: default;
+  font-size: 56px;
+  font-weight: var(--fw-bold);
+  color: var(--c-line-strong);
+}
+
+.choice-body { display: grid; align-content: start; gap: var(--sp-1); }
+.choice-label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+.choice-letter {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-accent-soft);
+  color: var(--c-accent-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+.chosen .choice-letter { background: var(--c-accent); color: #fff; }
+.choice-note { margin: 0; font-size: var(--fs-sm); color: var(--c-ink-2); line-height: var(--lh-body); }
+.choice-pick { width: 100%; }
+
+/* A text option: the wording itself, large and readable, no picture area. */
+.choice-option.text-option { grid-template-rows: 1fr auto; }
+.text-option .choice-body { gap: var(--sp-2); }
+.choice-text {
+  margin: 0;
+  padding: var(--sp-2) 0 var(--sp-1);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-indent: -0.42em;            /* hang the opening quote */
+  color: var(--c-ink);
+}
+
+/* "My own wording": a free text field under the options. */
+.choice-own {
+  display: grid;
+  gap: var(--sp-1);
+  max-width: 720px;
+  padding: var(--sp-3);
+  border: 1px dashed var(--c-line-strong);
+  border-radius: var(--r-md);
+}
+.choice-own.chosen { border: 1px solid var(--c-accent); box-shadow: 0 0 0 2px var(--c-accent); background: var(--c-accent-soft); }
+.choice-own-title { font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.choice-own-title small { font-weight: normal; color: var(--c-ink-3); }
+.choice-own textarea {
+  font: inherit;
+  font-size: var(--fs-lg);
+  line-height: 1.4;
+  color: var(--c-ink);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  resize: vertical;
+}
+.choice-own textarea:focus { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+.choice-own.unused textarea { color: var(--c-ink-3); }
+.choice-own-hint { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--c-ink-2); }
+.choice-own-hint.ok { color: var(--c-ok); }
+.choice-own-hint .icon { width: 14px; height: 14px; }
+
+.choice-comment { display: grid; gap: var(--sp-1); font-size: var(--fs-sm); color: var(--c-ink-2); max-width: 720px; }
+.choice-comment small { color: var(--c-ink-3); }
+.choice-comment textarea {
+  font: inherit;
+  font-size: var(--fs-md);
+  color: var(--c-ink);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-sm);
+  resize: vertical;
+}
+.choice-comment textarea:focus { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+
+.choices-history-title {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--c-ink-2);
+  cursor: pointer;
+}
+.choices-history-title small { font-weight: 400; font-size: var(--fs-sm); }
+.choices-decided { display: grid; gap: var(--sp-3); }
+.choices-decided > summary { margin-bottom: var(--sp-1); }
+.choice-moving { font-size: var(--fs-sm); color: var(--c-ink-2); align-self: center; }
+.choice-past > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
+  cursor: pointer;
+}
+.choice-past-question { font-weight: var(--fw-medium); }
+.choice-past-comment { font-size: var(--fs-sm); color: var(--c-ink-2); max-width: 50ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.choice-past > .choice { border: 0; box-shadow: none; border-top: 1px solid var(--c-line); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.choice-past[open] .choice-past-comment { display: none; }
+
+.choice-stage { width: min(1100px, 88vw); height: min(720px, calc(94vh - 90px)); }
+.choice-no3d { padding: var(--sp-8); color: var(--c-ink-2); }

@@ -1,0 +1,19 @@
+0 FILE main.ldr
+0 Two figures whose torso is one file with its arms and hands (76382: plain and printed), each holding a goblet
+0 in the right hand: the goblet lies in the clip of a hand drawn inside the torso and rests against the legs
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 3024.dat
+1 16 0 0 0 1 0 0 0 1 0 0 0 1 one.ldr
+1 71 80 0 0 1 0 0 0 1 0 0 0 1 3024.dat
+1 16 80 0 0 1 0 0 0 1 0 0 0 1 printed.ldr
+
+0 FILE one.ldr
+1 14 0 -96 0 1 0 0 0 1 0 0 0 1 3626c.dat
+1 4 0 -72 0 1 0 0 0 1 0 0 0 1 76382.dat
+1 1 0 -40 0 1 0 0 0 1 0 0 0 1 73200b.dat
+1 15 -22.624 -51.4047 -39.0131 0.985 -0.086276 0.146467 0.17 0.499854 -0.848583 0 0.861499 0.507462 2343.dat
+
+0 FILE printed.ldr
+1 14 0 -96 0 1 0 0 0 1 0 0 0 1 3626c.dat
+1 4 0 -72 0 1 0 0 0 1 0 0 0 1 76382p01.dat
+1 1 0 -40 0 1 0 0 0 1 0 0 0 1 73200b.dat
+1 15 -22.624 -51.4047 -39.0131 0.985 -0.086276 0.146467 0.17 0.499854 -0.848583 0 0.861499 0.507462 2343.dat

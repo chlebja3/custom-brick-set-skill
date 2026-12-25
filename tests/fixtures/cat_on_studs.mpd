@@ -1,0 +1,10 @@
+0 FILE main.ldr
+0 A cat standing on the studs of a round plate (a tester's model, cut down)
+1 71 0 0 0 1 0 0 0 1 0 0 0 1 91405.dat
+1 16 -120 0 -60 1 0 0 0 1 0 0 0 1 table.ldr
+1 484 -120 -40 -60 0 0 -1 0 1 0 1 0 0 13786p02.dat
+
+0 FILE table.ldr
+1 0 0 -8 0 1 0 0 0 1 0 0 0 1 4032.dat
+1 0 0 -32 0 1 0 0 0 1 0 0 0 1 3941.dat
+1 15 0 -40 0 1 0 0 0 1 0 0 0 1 4032.dat

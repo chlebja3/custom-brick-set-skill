@@ -1,0 +1,13 @@
+{
+ "look": "Medium High Contrast",
+ "rim": 300,
+ "sun_from": [-300, -600, -500],
+ "sun": 3.6,
+ "areas": [[80, 0, -200, -300, 200]],
+ "eye": [-190, -110, -620],
+ "at": [60, -70, -20],
+ "fov": 13,
+ "background": "transparent",
+ "hide": ["park.ldr", "path.ldr", "hedge.ldr", "flowerbed.ldr", "bench.ldr", "tree.ldr", "lamp.ldr", "figure_a.ldr"],
+ "size": [800, 800]
+}

@@ -1,0 +1,8 @@
+0 Brick 1 x 1 with Stud Hole Test
+0 Name: 9053.dat
+0 // the block of 9052 with a hole for a stud (12 x 4 x 12) in the middle of its underside
+1 16 -10 -20 -10 20 0 0 0 16 0 0 0 20 s/cube.dat
+1 16 -10 -4 -10 4 0 0 0 4 0 0 0 20 s/cube.dat
+1 16 6 -4 -10 4 0 0 0 4 0 0 0 20 s/cube.dat
+1 16 -6 -4 -10 12 0 0 0 4 0 0 0 4 s/cube.dat
+1 16 -6 -4 6 12 0 0 0 4 0 0 0 4 s/cube.dat

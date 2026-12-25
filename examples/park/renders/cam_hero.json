@@ -1,0 +1,13 @@
+{
+ "look": "Medium High Contrast",
+ "rim": 300,
+ "sun_from": [-300, -600, -500],
+ "sun": 3.6,
+ "areas": [[80, 0, -200, -300, 200]],
+ "eye": [460, -400, -1000],
+ "at": [0, -50, 0],
+ "fov": 25,
+ "background": "transparent",
+ "floor": true,
+ "size": [2400, 1400]
+}

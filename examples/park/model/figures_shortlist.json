@@ -1,0 +1,65 @@
+{
+  "Walker": {
+    "photo": "photos/walker.png",
+    "facts": {"photo": ["Short brown hair", "Big smile", "Red jumper"],
+              "told": ["Loves long walks", "Watches birds", "Never without tea"]},
+    "slots": {
+      "hair": [
+        {"id": "H1", "part": "3901.dat", "colour": "70", "reason": "Short brown: closest to the picture"},
+        {"id": "H2", "part": "11256.dat", "colour": "70", "reason": "Wavy with a side part: a little longer"},
+        {"id": "H3", "part": "21788.dat", "colour": "70", "reason": "Short smooth: neater"},
+        {"id": "H4", "part": "10048.dat", "colour": "70", "reason": "Tousled: windswept after a long walk"}
+      ],
+      "head": [
+        {"id": "F1", "part": "3626cp01.dat", "colour": "14", "reason": "Classic grin: the big smile"},
+        {"id": "F2", "part": "3626bp85.dat", "colour": "14", "reason": "Smile with brown eyebrows: matches the hair"},
+        {"id": "F3", "part": "3626bp8b.dat", "colour": "14", "reason": "Freckles and an open smile"}
+      ],
+      "torso": [
+        {"id": "T1", "part": "973.dat", "colour": "4", "reason": "Plain red: the red jumper"},
+        {"id": "T2", "part": "76382p2u.dat", "colour": "4", "reason": "Red scarf: ready for a walk in the cold"},
+        {"id": "T3", "part": "973.dat", "colour": "28", "reason": "Dark tan: an outdoor jacket for long walks"}
+      ],
+      "legs": [
+        {"id": "L1", "part": "73200b.dat", "colour": "1", "reason": "Blue: jeans, as in the picture"},
+        {"id": "L2", "part": "73200b.dat", "colour": "19", "reason": "Tan: walking trousers"},
+        {"id": "L3", "part": "73200b.dat", "colour": "72", "reason": "Dark grey: goes with anything"}
+      ],
+      "extra": [
+        {"id": "X1", "part": "30162.dat", "colour": "0", "reason": "Binoculars: watches birds"},
+        {"id": "X2", "part": "3899.dat", "colour": "15", "reason": "Cup: never without tea"}
+      ]
+    },
+    "pick": {"hair": "H1", "head": "F1", "torso": "T1", "legs": "L1", "extra": "X1"}
+  },
+  "Gardener": {
+    "photo": "photos/gardener.png",
+    "facts": {"photo": ["Long black hair", "Orange top"],
+              "told": ["Grows vegetables", "Waters the flower beds"]},
+    "slots": {
+      "hair": [
+        {"id": "H1", "part": "4530.dat", "colour": "0", "reason": "Shoulder length, black: as in the picture"},
+        {"id": "H2", "part": "12890.dat", "colour": "0", "reason": "Long and straight: a bit longer"},
+        {"id": "H3", "part": "15427.dat", "colour": "0", "reason": "Ponytail: tied back for garden work"}
+      ],
+      "head": [
+        {"id": "F1", "part": "3626cp01.dat", "colour": "14", "reason": "Classic grin: the smile in the picture"},
+        {"id": "F2", "part": "3626bp8c.dat", "colour": "14", "reason": "Smile with black eyebrows: matches the hair"}
+      ],
+      "torso": [
+        {"id": "T1", "part": "973.dat", "colour": "25", "reason": "Plain orange: the orange top"},
+        {"id": "T2", "part": "973p0e.dat", "colour": "25", "reason": "Overalls with a wheat ear: grows vegetables"},
+        {"id": "T3", "part": "973p5w.dat", "colour": "15", "reason": "Work overalls: a day in the garden"}
+      ],
+      "legs": [
+        {"id": "L1", "part": "73200b.dat", "colour": "0", "reason": "Black: as in the picture"},
+        {"id": "L2", "part": "73200b.dat", "colour": "2", "reason": "Green: garden trousers"}
+      ],
+      "extra": [
+        {"id": "X1", "part": "79736.dat", "colour": "1", "reason": "Watering can: waters the flower beds"},
+        {"id": "X2", "part": "3837.dat", "colour": "0", "reason": "Shovel: grows vegetables"}
+      ]
+    },
+    "pick": {"hair": "H1", "head": "F1", "torso": "T1", "legs": "L1", "extra": "X1"}
+  }
+}

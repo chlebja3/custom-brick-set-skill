@@ -1,0 +1,4 @@
+id,name,rgb,is_trans,num_parts,num_sets,y1,y2
+1,Blue,0055BF,f,60000,9000,1950,2024
+4,Red,C91A09,f,70000,9500,1950,2024
+5,Dark Pink,C870A0,f,3000,300,1990,2024

@@ -1,0 +1,14 @@
+{
+ "look": "Medium High Contrast",
+ "rim": 300,
+ "sun_from": [-300, -600, -500],
+ "sun": 3.6,
+ "areas": [[80, 0, -200, -300, 200]],
+ "eye": [650, -760, 850],
+ "at": [0, -40, 0],
+ "fov": 25,
+ "background": "transparent",
+ "floor": true,
+ "size": [1800, 1300],
+ "track": ["11602", "3062b", "2431", "3901", "4530"]
+}

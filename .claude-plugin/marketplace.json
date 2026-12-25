@@ -1,0 +1,11 @@
+{
+  "name": "custom-brick-set",
+  "owner": { "name": "chlebja3" },
+  "plugins": [
+    {
+      "name": "custom-brick-set",
+      "source": "./",
+      "description": "Make your own custom set for LEGO® bricks: model, renders, retail-style box and instruction booklet — a guide for beginners."
+    }
+  ]
+}

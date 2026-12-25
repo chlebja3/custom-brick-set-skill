@@ -1,0 +1,125 @@
+/* Box tab (from the approved mockups; see tokens.css for the design values). */
+
+/* ------------------------------------------------------------ Box */
+
+.box-layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+  gap: var(--sp-4);
+}
+.seg-lg button { height: 32px; padding: 0 var(--sp-4); font-size: var(--fs-md); }
+.in-project {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-ok);
+  box-shadow: 0 0 0 2px var(--c-ok-soft);
+}
+.legend-in-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  color: var(--c-ink-3);
+}
+.stage-top-left {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+}
+.stage-top-left .seg { background: rgba(255, 255, 255, 0.85); box-shadow: var(--sh-1); }
+.box-facts { padding-bottom: var(--sp-5); }
+.box-net { padding-bottom: var(--sp-4); }
+.box-net-img { margin: var(--sp-3) var(--sp-5) 0; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--c-line); }
+.box-net-img svg { display: block; width: 100%; height: auto; }
+.box-desc {
+  margin: var(--sp-2) var(--sp-5) 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+.facts-list dd small {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  color: var(--c-ink-3);
+}
+.box-foot {
+  margin: var(--sp-3) var(--sp-5) 0;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--c-line);
+  font-size: var(--fs-xs);
+  color: var(--c-ink-3);
+}
+
+.box-net-img.many { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--c-line); align-items: center; }
+.box-net-img.many svg { background: #fff; }
+.box-net .panel-sub { text-decoration: none; }
+.box-net .panel-sub:hover { color: var(--c-accent); text-decoration: underline; }
+.box-flat {
+  padding: var(--sp-6) var(--sp-6) calc(var(--sp-6) + 40px);
+  grid-auto-flow: column;
+  gap: var(--sp-5);
+}
+.box-flat svg { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+
+/* ------------------------------------------------------------ Draft and the Texts panel */
+
+.box-draft { padding-bottom: var(--sp-4); }
+.box-texts { padding-bottom: var(--sp-4); display: grid; gap: var(--sp-3); }
+.box-texts .box-desc { margin-bottom: 0; }
+.box-text { display: grid; gap: var(--sp-1); margin: 0 var(--sp-5); font-size: var(--fs-sm); color: var(--c-ink-2); }
+.box-text-label { font-weight: var(--fw-semibold); }
+.box-text input,
+.box-text textarea {
+  font: inherit;
+  font-size: var(--fs-md);
+  color: var(--c-ink);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-sm);
+  background: #fff;
+  resize: vertical;
+}
+.box-text input:focus,
+.box-text textarea:focus { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+.box-text.changed input,
+.box-text.changed textarea { border-color: var(--c-accent); }
+.box-text-problem { color: var(--c-warn); font-size: var(--fs-xs); }
+.box-texts-actions { display: flex; gap: var(--sp-2); margin: 0 var(--sp-5); }
+.box-texts-actions .btn:disabled { opacity: 0.5; cursor: default; }
+.box-texts-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin: 0 var(--sp-5);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+.box-texts-status .icon { flex: none; margin-top: 2px; }
+.box-texts-status.ok { color: var(--c-ok); }
+.box-texts-status.warn { color: var(--c-warn); }
+.box-texts-output {
+  margin: 0 var(--sp-5);
+  padding: var(--sp-2) var(--sp-3);
+  max-height: 160px;
+  overflow: auto;
+  font-size: var(--fs-xs);
+  white-space: pre-wrap;
+  background: var(--c-surface-2);
+  border-radius: var(--r-sm);
+}
+.spinner {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border: 2px solid var(--c-line-strong);
+  border-top-color: var(--c-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+/* with the draft and Texts panels the side column can be taller than the stage: it scrolls, the panels keep their size */
+.box-layout .side { overflow-y: auto; grid-auto-rows: max-content; }

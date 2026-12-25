@@ -1,0 +1,11 @@
+0 FILE main
+0 STEP
+1 4 0 0 0 1 0 0 0 1 0 0 0 1 plate1x1.dat
+1 1 40 0 0 1 0 0 0 1 0 0 0 1 sub.ldr
+0 STEP
+1 16 0 -8 0 1 0 0 0 1 0 0 0 1 box2x2.dat
+0 FILE sub.ldr
+1 2 0 0 0 1 0 0 0 1 0 0 0 1 plate1x1.dat
+0 STEP
+1 2 20 0 0 1 0 0 0 1 0 0 0 1 plate1x1.dat
+0 STEP

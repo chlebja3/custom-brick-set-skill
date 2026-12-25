@@ -1,0 +1,17 @@
+{
+  "name": null,
+  "for": null,
+  "box": {"w": null, "h": null, "d": null, "style": "end_flaps", "look": "band", "flap_colour": null},
+  "pieces": null,
+  "booklet": null,
+  "model": "model/set.mpd",
+  "sheet": "SRA3",
+  "print_dpi": 600,
+  "inventory_pages": true,
+  "fit": {"flat": []},
+  "theme": {"band": null, "accent": null},
+  "language": null,
+  "texts": {},
+  "logo": null,
+  "print": {"perforation": null, "board_g": 350, "box_copies": 2}
+}

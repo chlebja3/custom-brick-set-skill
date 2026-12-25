@@ -1,0 +1,13 @@
+{
+ "look": "Medium High Contrast",
+ "rim": 300,
+ "sun_from": [-300, -600, -500],
+ "sun": 3.6,
+ "areas": [[80, 0, -200, -300, 200]],
+ "eye": [300, -240, -420],
+ "at": [-25, -50, 50],
+ "fov": 22,
+ "fstop": 2.8,
+ "background": "studio",
+ "size": [1200, 900]
+}

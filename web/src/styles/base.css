@@ -1,0 +1,240 @@
+/* Reset, focus, icons and the shared building blocks every tab uses (from the approved mockups; see tokens.css for the design values). */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--c-ink);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon.sm { width: 16px; height: 16px; }
+
+/* ------------------------------------------------------------ Shared bits */
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: 40px;
+}
+.hint {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-left: auto;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+.hint .icon { color: var(--c-ink-3); }
+.hint q { quotes: "\201C" "\201D"; color: var(--c-ink); font-weight: var(--fw-medium); }
+
+.panel {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+  min-height: 0;
+}
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5) 0;
+}
+.panel-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+.panel-sub { font-size: var(--fs-sm); color: var(--c-ink-3); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 34px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--c-line-strong);
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  box-shadow: 0 1px 0 rgba(60, 48, 30, 0.05);
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  white-space: nowrap;
+}
+.btn:hover { background: var(--c-surface-2); }
+.btn.primary {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: #fff;
+}
+.btn.primary:hover { background: var(--c-accent-hover); }
+.btn.icon-only { width: 34px; padding: 0; }
+.btn.ghost { border-color: transparent; box-shadow: none; background: transparent; }
+.btn.ghost:hover { background: var(--c-surface-2); }
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: calc(var(--r-sm) + 3px);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+}
+.seg button {
+  height: 28px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.seg button[aria-pressed="true"],
+.seg button[aria-checked="true"] {
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: var(--sh-1);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+.badge.pick { background: var(--c-accent-soft); color: var(--c-accent-ink); }
+.badge.ok { background: var(--c-ok-soft); color: var(--c-ok); }
+.badge.warn { background: var(--c-warn-soft); color: var(--c-warn); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+
+/* 3D stage: soft studio backdrop with a floor */
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background:
+    radial-gradient(120% 80% at 50% 38%, var(--c-stage-hi) 0%, #efede8 55%, var(--c-stage-lo) 100%);
+  min-height: 0;
+}
+.stage-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.stage-art svg { width: 100%; height: 100%; }
+.stage-tools {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  display: flex;
+  gap: var(--sp-1);
+  padding: 3px;
+  border-radius: calc(var(--r-sm) + 3px);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--c-line);
+  box-shadow: var(--sh-1);
+}
+.stage-tools .btn { height: 30px; width: 30px; border: 0; box-shadow: none; background: transparent; }
+.stage-tools .btn:hover { background: var(--c-surface-2); }
+.stage-caption {
+  position: absolute;
+  left: 50%;
+  bottom: var(--sp-4);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 6px var(--sp-3);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: var(--fs-xs);
+  color: var(--c-ink-2);
+  white-space: nowrap;
+}
+
+/* Side panel facts (Box, Print) */
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-4);
+  min-height: 0;
+}
+.facts-card { padding-bottom: var(--sp-4); }
+.facts-list {
+  margin: var(--sp-3) 0 0;
+  padding: 0 var(--sp-5);
+  display: grid;
+}
+.facts-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+.facts-list div:last-child { border-bottom: 0; }
+.facts-list dt { color: var(--c-ink-2); font-size: var(--fs-sm); }
+.facts-list dd { margin: 0; font-weight: var(--fw-semibold); text-align: right; }
+.facts-actions { padding: var(--sp-2) var(--sp-5) 0; display: flex; gap: var(--sp-2); }
+.facts-actions .btn { flex: 1; }
+

@@ -1,0 +1,226 @@
+/* App shell: header, tabs, status, main area, notices, empty and loading states (from the approved mockups; see tokens.css for the design values). */
+
+/* ------------------------------------------------------------ App shell */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 640px;
+}
+
+.header {
+  flex: none;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: 0 var(--sp-6);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.brand-text { display: grid; line-height: var(--lh-tight); }
+.brand-kicker { font-size: var(--fs-xs); color: var(--c-ink-3); }
+.brand-name {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  align-self: stretch;
+  gap: var(--sp-1);
+}
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+  color: var(--c-ink-2);
+  font-weight: var(--fw-medium);
+  transition: color var(--dur-fast) var(--ease);
+}
+.tab:hover { color: var(--c-ink); }
+.tab[aria-selected="true"] { color: var(--c-ink); }
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: var(--sp-3);
+  right: var(--sp-3);
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--c-accent);
+}
+.tab[aria-selected="true"] .icon { color: var(--c-accent); }
+.tab.is-later { color: var(--c-ink-3); }
+.tab-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-accent);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+.tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+
+.header-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-3);
+  white-space: nowrap;
+}
+.live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-ok);
+  box-shadow: 0 0 0 3px var(--c-ok-soft);
+}
+
+/* A tab's view is the main area's content: a toolbar row and a body (auto 1fr), or one panel that fills it. */
+.main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-6) var(--sp-6);
+}
+
+/* ------------------------------------------------------------ Empty state */
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.empty-inner {
+  max-width: 640px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+}
+.empty-art { width: 220px; height: auto; }
+.empty-title {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.015em;
+  line-height: var(--lh-tight);
+}
+.empty-text { margin: 0; color: var(--c-ink-2); max-width: 46ch; }
+.phases {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--sp-2);
+  list-style: none;
+  padding: 0;
+}
+.phases li {
+  width: 34px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-line-strong);
+}
+.phases li.done { background: var(--c-accent); }
+.phases li.now { background: linear-gradient(90deg, var(--c-accent) 50%, var(--c-line-strong) 50%); }
+.phases-label { font-size: var(--fs-sm); color: var(--c-ink-3); }
+
+
+.main > :only-child { grid-row: 1 / -1; }
+
+.live.warn { background: var(--c-warn); box-shadow: 0 0 0 3px var(--c-warn-soft); }
+.live.wait { background: var(--c-line-strong); box-shadow: 0 0 0 3px var(--c-surface-2); }
+
+/* Full-width notice under the header (another plugin version, ...) */
+.notice {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-6);
+  font-weight: var(--fw-medium);
+  border-bottom: 1px solid var(--c-line);
+}
+.notice.warn { background: var(--c-warn-soft); color: var(--c-warn); }
+.notice.warn span { color: var(--c-ink); }
+
+/* Before the first manifest arrives */
+.skeleton {
+  background:
+    linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%) 0 0 / 200% 100%,
+    var(--c-surface-2);
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+.placeholder-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-lg);
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+.placeholder-icon .icon { width: 28px; height: 28px; }
+
+/* A 3D canvas or a still image filling a stage */
+.stage-canvas, .stage-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.stage-canvas { touch-action: none; cursor: grab; }
+.stage-canvas:active { cursor: grabbing; }
+.stage-still { object-fit: contain; }
+
+@media (max-width: 1200px) {
+  :root { --panel-w: 330px; }
+  .header { gap: var(--sp-5); padding: 0 var(--sp-4); }
+  .tab { padding: 0 var(--sp-3); }
+  .main { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+  .hint-long { display: none; }
+}
+/* Narrow windows drop "Up to date"; a warning always stays readable. */
+.header-status { min-width: 0; }
+.header-status-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1100px) {
+  .header-status-text.quiet { display: none; }
+  .header-status-text:not(.quiet) { white-space: normal; line-height: var(--lh-tight); max-width: 260px; }
+}
+
+.tab:focus-visible { outline-offset: -8px; border-radius: var(--r-md); }

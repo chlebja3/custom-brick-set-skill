@@ -1,0 +1,111 @@
+/* Studio design tokens (draft, Task 9 mockups).
+ *
+ * Idea: the page is a quiet, warm-grey workbench. The LEGO content (figures, the scene, the box art)
+ * carries all the saturated colour; the chrome stays neutral and uses one accent (a blue-violet that is
+ * not one of the classic brick primaries, so it never competes with the model).
+ */
+
+@font-face {
+  font-family: "Ubuntu Sans";
+  src: url("../fonts/UbuntuSans-Variable.ttf") format("truetype");
+  font-weight: 100 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* Surfaces: warm grey, not cream */
+  --c-bg: #ebe9e4;            /* page background, the "workbench" */
+  --c-surface: #ffffff;       /* panels, cards */
+  --c-surface-2: #f6f5f2;     /* inset areas inside a panel (rows, wells) */
+  --c-stage-hi: #fbfaf8;      /* 3D stage backdrop, centre */
+  --c-stage-lo: #dedbd4;      /* 3D stage backdrop, edge */
+
+  /* Text (contrast on --c-surface: 15.3, 6.9, 5.4; on --c-bg: 12.6, 5.7, 4.5) */
+  --c-ink: #23252b;
+  --c-ink-2: #565a64;
+  --c-ink-3: #676b75;
+
+  /* Lines */
+  --c-line: #e2dfd8;
+  --c-line-strong: #cdc9bf;
+
+  /* The one accent (contrast on white 7.2) */
+  --c-accent: #4a44c4;
+  --c-accent-hover: #3b35a8;
+  --c-accent-soft: #ecebfa;   /* tinted fills: selected rows, "Claude's pick" */
+  --c-accent-ink: #3b35a8;    /* accent text on --c-accent-soft */
+  --c-focus: #4a44c4;
+
+  /* Status */
+  --c-ok: #2c7a4b;
+  --c-ok-soft: #e3f2e8;
+  --c-warn: #9a5b06;
+  --c-warn-soft: #fbefd9;
+  --c-danger: #b3261e;
+  --c-danger-soft: #fbe5e3;
+  --c-star: #e0a100;
+
+  /* Print preview line colours (conventional, shown with a legend) */
+  --c-cut: #d81b60;
+  --c-crease: #1e7bd6;
+  --c-perforation: #0f8a7e;
+
+  /* Type: one family, Ubuntu Sans (variable weight + width). Scale ratio 1.2, base 15px. */
+  --font: "Ubuntu Sans", system-ui, sans-serif;
+  --fs-xs: 12px;   /* captions, legends */
+  --fs-sm: 13px;   /* secondary text, reasons */
+  --fs-md: 15px;   /* body, controls */
+  --fs-lg: 18px;   /* panel titles */
+  --fs-xl: 22px;   /* set name, codes in steppers */
+  --fs-2xl: 27px;  /* empty-state title */
+  --lh-tight: 1.2;
+  --lh-body: 1.45;
+  --fw-regular: 400;
+  --fw-medium: 530;
+  --fw-semibold: 640;
+  --fw-bold: 740;
+
+  /* Spacing: 4px grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-14: 56px;
+
+  /* Radii: graded by size, not one value everywhere */
+  --r-sm: 6px;     /* buttons, chips, inputs */
+  --r-md: 10px;    /* rows, small cards */
+  --r-lg: 16px;    /* panels, 3D stages */
+  --r-pill: 999px;
+
+  /* Shadows: warm-tinted, low */
+  --sh-1: 0 1px 0 rgba(60, 48, 30, 0.04), 0 1px 3px rgba(60, 48, 30, 0.08);
+  --sh-2: 0 1px 0 rgba(60, 48, 30, 0.04), 0 6px 20px -6px rgba(60, 48, 30, 0.18);
+  --sh-pop: 0 12px 32px -8px rgba(40, 32, 20, 0.28);
+
+  /* Motion */
+  --dur-fast: 120ms;   /* hover, press */
+  --dur-base: 200ms;   /* tab switch, toggles */
+  --dur-slow: 320ms;   /* panel changes, new-content highlight */
+  --dur-fold: 700ms;   /* box open/close fold */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Layout */
+  --header-h: 64px;
+  --panel-w: 360px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-fold: 0ms;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "park",
+  "for": "example",
+  "note": "Everything written here and on the box is an invented example text, not a recommendation.",
+  "box": {"w": 230, "h": 170, "d": 60},
+  "pieces": 71,
+  "booklet": null,
+  "model": "model/set.mpd",
+  "sheet": "SRA3",
+  "print_dpi": 300,
+  "fit": {"flat": ["3867.dat"]},
+  "theme": {"band": "#2e8b57", "accent": "#f2b705"},
+  "texts": {
+    "set_name": "Sunny Park",
+    "theme_word": "Town Days",
+    "age": "6+",
+    "tagline": "A bench, a tree and one very polite cat.",
+    "back_text": "Build a small park: a winding path, a hedge, flower beds, a pond and a lamp post. Then seat the cat on the grass and let the two friends take a walk.",
+    "small_print": "An example set: all wording is invented for the demo. Not a LEGO® product. LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse this set. Warning: small parts. Not for children under 3 years.",
+    "figure_a": "Walker",
+    "figure_b": "Gardener"
+  },
+  "logo": null
+}

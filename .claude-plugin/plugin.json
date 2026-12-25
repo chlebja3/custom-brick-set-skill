@@ -1,0 +1,7 @@
+{
+  "name": "custom-brick-set",
+  "version": "1.0.0",
+  "description": "Make your own custom set for LEGO® bricks: model, renders, retail-style box and instruction booklet — a guide for beginners.",
+  "author": { "name": "chlebja3", "email": "chlebikus@gmail.com", "url": "https://github.com/chlebja3" },
+  "license": "MIT"
+}

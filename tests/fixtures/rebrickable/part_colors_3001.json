@@ -1,0 +1,4 @@
+{"count": 2, "next": null, "previous": null, "results": [
+{"color_id": 1, "color_name": "Blue", "num_sets": 900, "num_set_parts": 3000, "part_img_url": null, "year_from": 1958, "year_to": 2024, "elements": ["300123", "4640536"]},
+{"color_id": 4, "color_name": "Red", "num_sets": 1200, "num_set_parts": 4000, "part_img_url": null, "year_from": 1958, "year_to": 2024, "elements": ["300121"]}
+]}

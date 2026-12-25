@@ -1,0 +1,8 @@
+.superpowers/
+__pycache__/
+.venv/
+**/tools/cache/
+*.blend1
+examples/park/studio/
+web/node_modules/
+.personal-words

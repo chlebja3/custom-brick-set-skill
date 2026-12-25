@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.blend binary
+# A real Studio export: keeps its BOM and CRLF line ends (tests/test_mpd.py reads them).
+tests/fixtures/studio_export.mpd -text

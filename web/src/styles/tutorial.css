@@ -1,0 +1,131 @@
+/* Tutorial tab (the approved mockup shows the empty state; the flipbook is built in the language of the Print tab's
+   preview and the Scene tab's stage; see tokens.css). */
+
+.tutorial-of { font-size: var(--fs-sm); color: var(--c-ink-2); overflow: hidden; text-overflow: ellipsis; }
+
+.tutorial {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+.tutorial.with-3d { grid-template-columns: minmax(0, 1fr) var(--panel-w); }
+
+/* The book: toolbar, the spread on a well, the page strip */
+.book {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.pager-text { min-width: 64px; text-align: center; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.preview-bar .btn:disabled { opacity: 0.4; cursor: default; background: transparent; }
+.book-well {
+  min-height: 0;
+  display: flex;
+  padding: 24px;                      /* PAD in Tutorial.svelte */
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(rgba(0,0,0,0.035) 1px, transparent 1px) 0 0 / 24px 24px,
+    #e6e3dd;
+}
+.book-well.zoomed { overflow: auto; }
+.book-spread {
+  margin: auto;                       /* centred, yet fully scrollable when zoomed in */
+  display: flex;
+  position: relative;
+  filter: drop-shadow(0 6px 16px rgba(40, 32, 20, 0.22));
+}
+.book-spread:not(.single)::after {   /* the fold */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 14px);
+  width: 28px;
+  background: linear-gradient(90deg, transparent, rgba(40, 32, 20, 0.10) 50%, transparent);
+  pointer-events: none;
+}
+.book-page {
+  display: block;
+  width: auto;
+  background: #fff;
+  user-select: none;
+}
+
+.book-strip {
+  list-style: none;
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  border-top: 1px solid var(--c-line);
+}
+.book-strip li { flex: none; }
+.book-strip li.gap { margin-left: var(--sp-3); }
+.book-strip li:first-child { margin-left: 0; }
+.book-thumb { display: grid; justify-items: center; gap: 2px; padding: 0; }
+.book-thumb img {
+  display: block;
+  height: 72px;
+  aspect-ratio: var(--page-aspect, 0.72);
+  object-fit: contain;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.book-thumb span { font-size: var(--fs-xs); color: var(--c-ink-3); }
+.book-thumb:hover img { border-color: var(--c-line-strong); }
+.book-thumb.on img { border-color: var(--c-accent); box-shadow: 0 0 0 1px var(--c-accent); }
+.book-thumb.on span { color: var(--c-accent-ink); font-weight: var(--fw-semibold); }
+.book-thumb[aria-current="page"] span { text-decoration: underline; text-underline-offset: 2px; }
+
+/* The step in 3D */
+.tutorial-side { grid-template-rows: minmax(0, 1fr); min-height: 0; }
+.step-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 0;
+  padding-bottom: var(--sp-4);
+}
+.step-picker { padding: 0 var(--sp-5); }
+.step-picker .seg { flex-wrap: wrap; }
+.step-picker .seg button { min-width: 34px; justify-content: center; }
+.step-stage {
+  margin: 0 var(--sp-4);
+  flex: 1 1 280px;
+  min-height: 240px;
+  max-height: 460px;
+}
+.step-stage[hidden] { display: none; }
+.step-parts { padding: 0 var(--sp-5); min-height: 0; overflow-y: auto; }
+.step-parts h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.step-parts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.step-parts li {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: var(--sp-2);
+  align-items: baseline;
+  padding: 4px var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+  font-size: var(--fs-sm);
+}
+.step-parts li b { color: var(--c-accent-ink); }
+.step-parts li small { color: var(--c-ink-3); font-size: var(--fs-xs); }
+.step-none { margin: 0 var(--sp-5); font-size: var(--fs-sm); color: var(--c-ink-3); }
+
+@media (max-width: 1200px) {
+  .tutorial-of { display: none; }
+}
+.step-picker .seg small { font-size: var(--fs-xs); color: var(--c-ink-3); font-weight: var(--fw-regular); }
+.zoom-note { font-size: var(--fs-xs); color: var(--c-ink-3); white-space: nowrap; }
+.book-well:focus-visible { outline-offset: -2px; }
+.step-none .icon { color: var(--c-warn); vertical-align: -3px; margin-right: 4px; }
+@media (max-width: 1200px) {
+  .zoom-note { display: none; }
+}
