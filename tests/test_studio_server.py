@@ -504,3 +504,16 @@ def test_autostart_really_starts_a_server(project, tmp_path, monkeypatch, capsys
         assert "The studio was not running, so it was started" in capsys.readouterr().out
     finally:
         run_cli(project, "stop")
+
+
+def test_server_never_looks_up_the_computer_name(monkeypatch, project):
+    """http.server asks DNS for the computer's full name when it binds; on GitHub's macOS machines that hangs, so a
+    started studio never answered. The studio's server must not ask."""
+    def hanging_lookup(*args):
+        raise AssertionError("socket.getfqdn was called")
+    monkeypatch.setattr(socket, "getfqdn", hanging_lookup)
+    srv = studio.make_server(project, 0)
+    try:
+        assert srv.server_name == "127.0.0.1" and srv.server_port == srv.server_address[1]
+    finally:
+        srv.server_close()

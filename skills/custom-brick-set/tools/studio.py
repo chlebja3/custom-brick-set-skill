@@ -40,6 +40,7 @@ texts (only keys already there), records them in studio/text_edits.json and runs
 (studio/box_rebuild.json says how it went); `state` lists the edits.
 """
 import argparse
+import faulthandler
 import hashlib
 import json
 import mimetypes
@@ -48,6 +49,7 @@ import re
 import shutil
 import signal
 import socket
+import socketserver
 import subprocess
 import sys
 import threading
@@ -68,7 +70,7 @@ LAST_PORT = 8795
 ALLOWED = studio_data.SERVED
 PAGE_DIR = Path(os.environ.get("STUDIO_PAGE_DIR") or Path(__file__).resolve().parent.parent / "studio")
 STARTUP_SECONDS = 10
-LOG_LINES = 10          # lines of server.log quoted when the server does not start
+LOG_LINES = 20          # lines of server.log quoted when the server does not start
 PACKER = Path(__file__).resolve().parent / "studio_pack.py"
 BUILD_CHECK = Path(__file__).resolve().parent / "build_check.py"
 BUILD_CHECK_SECONDS = 300
@@ -369,9 +371,19 @@ class Handler(BaseHTTPRequestHandler):
                 _rebuild_lock.release()
 
 
+class StudioServer(ThreadingHTTPServer):
+    """The stdlib server without its name lookup: HTTPServer.server_bind asks DNS for this computer's full name
+    (socket.getfqdn), which on some Macs and networks hangs for many seconds, and the studio never uses the name."""
+
+    def server_bind(self) -> None:
+        socketserver.TCPServer.server_bind(self)
+        self.server_name = HOST
+        self.server_port = self.server_address[1]
+
+
 def make_server(project: Path, port: int) -> ThreadingHTTPServer:
     handler = type("BoundHandler", (Handler,), {"project": project.resolve(), "port": port})
-    return ThreadingHTTPServer((HOST, port), handler)
+    return StudioServer((HOST, port), handler)
 
 
 def _port_free(port: int) -> bool:
@@ -412,7 +424,12 @@ def _live_port(project: Path) -> int | None:
 
 
 def cmd_serve(project: Path, port: int) -> int:
-    make_server(project, port).serve_forever()
+    if hasattr(signal, "SIGUSR1"):
+        faulthandler.register(signal.SIGUSR1)       # `start` asks for a stack dump in server.log when this hangs
+    print(f"serve: binding {HOST}:{port} for {project.resolve()}", flush=True)
+    server = make_server(project, port)
+    print(f"serve: listening on {server.server_address}", flush=True)
+    server.serve_forever()
     return 0
 
 
@@ -457,11 +474,16 @@ def _start_server(project: Path) -> int:
     deadline = time.monotonic() + STARTUP_SECONDS
     while _ping(port) != str(project.resolve()):
         if child.poll() is not None or time.monotonic() > deadline:
+            exit_code = child.poll()
+            if exit_code is None and hasattr(signal, "SIGUSR1"):
+                child.send_signal(signal.SIGUSR1)
+                time.sleep(0.5)
             child.kill()
             child.wait()
             log_tail = (studio_dir / "server.log").read_text(encoding="utf-8", errors="replace").strip().splitlines()
             why = "\n".join(log_tail[-LOG_LINES:]) or "(the log is empty)"
-            sys.exit(f"The studio server did not start; see {studio_dir / 'server.log'}:\n{why}")
+            sys.exit(f"The studio server did not start (exit code {exit_code}, ping answered {_ping(port)!r}); "
+                     f"see {studio_dir / 'server.log'}:\n{why}")
         time.sleep(0.1)
     studio_data.write_json_atomic(_record_path(project), {
         "pid": child.pid, "port": port, "started": datetime.now(timezone.utc).isoformat(timespec="seconds")})
